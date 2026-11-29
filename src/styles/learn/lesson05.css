@@ -1357,3 +1357,83 @@
 .p05-decision { border-radius: 16px; background: #f6f1ff; border: 1px solid #e7ddff; padding: 18px; margin-top: 18px; }
 .p05-decision p { line-height: 1.65; margin: 8px 0 0; }
 @media (max-width:700px) { .p05-supplierGrid { grid-template-columns: 1fr; } }
+
+
+/* ============================================
+   IMPROVED LESSON TEXT ALIGNMENT
+   ============================================ */
+
+/* Introduction and information boxes */
+.p05-decision {
+  text-align: left;
+}
+
+.p05-decision strong {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.p05-decision p {
+  text-align: left;
+  line-height: 1.7;
+}
+
+/* Example cards */
+.p05-formRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  text-align: left;
+}
+
+.p05-formRow > div {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.p05-formRow h3,
+.p05-formRow p,
+.p05-formLabel {
+  text-align: left;
+}
+
+/* Remember / tip boxes */
+.p05-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  text-align: left;
+}
+
+.p05-note > svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.p05-note p {
+  margin: 0;
+  text-align: left;
+  line-height: 1.65;
+}
+
+/* Quick checks */
+.p05-check {
+  text-align: left;
+}
+
+.p05-check h3,
+.p05-feedback p {
+  text-align: left;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .p05-formRow {
+    gap: 14px;
+  }
+
+  .p05-note {
+    gap: 12px;
+  }
+}

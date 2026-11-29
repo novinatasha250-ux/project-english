@@ -117,12 +117,12 @@ import HomeworkComplete06 from "./components/HomeworkComplete06";
 // PROJECT 07
 // ============================================
 
+// Lesson
 import Module07 from "./components/Module07";
 import Learn07 from "./components/Learn07";
 import Examples07 from "./components/Examples07";
 import Practice07 from "./components/Practice07";
 import LessonComplete07 from "./components/LessonComplete07";
-
 
 // Homework
 import Homework07 from "./components/Homework07";
@@ -131,6 +131,24 @@ import HomeworkComments07 from "./components/HomeworkComments07";
 import HomeworkUpdate07 from "./components/HomeworkUpdate07";
 import HomeworkFinal07 from "./components/HomeworkFinal07";
 import HomeworkComplete07 from "./components/HomeworkComplete07";
+
+// ============================================
+// PROJECT 08
+// ============================================
+
+// Lesson
+import Module08 from "./components/Module08";
+import Learn08 from "./components/Learn08";
+import Examples08 from "./components/Examples08";
+import Practice08 from "./components/Practice08";
+import LessonComplete08 from "./components/LessonComplete08";
+
+// Homework
+import Homework08 from "./components/Homework08";
+import HomeworkProgress08 from "./components/HomeworkProgress08";
+import HomeworkConversation08 from "./components/HomeworkConversation08";
+import HomeworkUpdate08 from "./components/HomeworkUpdate08";
+import HomeworkComplete08 from "./components/HomeworkComplete08";
 
 // ============================================
 // APP ROUTES
@@ -145,7 +163,10 @@ export default function App() {
         {/* HOME */}
         <Route path="/" element={<Home />} />
 
-        {/* PROJECT 01 — LESSON */}
+        {/* ============================================
+            PROJECT 01 — LESSON
+            ============================================ */}
+
         <Route path="/project01" element={<Module01 />} />
         <Route path="/project01/grammar" element={<Learn01 />} />
         <Route path="/project01/examples" element={<Examples01 />} />
@@ -156,12 +177,16 @@ export default function App() {
         />
 
         {/* PROJECT 01 — HOMEWORK */}
+
         <Route path="/project01/homework" element={<Homework01 />} />
         <Route path="/project01/homework/teams" element={<HomeworkTeams />} />
         <Route path="/project01/homework/email" element={<HomeworkEmail />} />
         <Route path="/project01/homework/calendar" element={<HomeworkCalendar />} />
 
-        {/* PROJECT 02 — LESSON */}
+        {/* ============================================
+            PROJECT 02 — LESSON
+            ============================================ */}
+
         <Route path="/project02" element={<Module02 />} />
         <Route path="/project02/grammar" element={<Learn02 />} />
         <Route path="/project02/examples" element={<Examples02 />} />
@@ -172,12 +197,16 @@ export default function App() {
         />
 
         {/* PROJECT 02 — HOMEWORK */}
+
         <Route path="/project02/homework" element={<Homework02 />} />
         <Route path="/project02/homework/teams" element={<HomeworkTeams02 />} />
         <Route path="/project02/homework/email" element={<HomeworkEmail02 />} />
         <Route path="/project02/homework/calendar" element={<HomeworkCalendar02 />} />
 
-        {/* PROJECT 03 — LESSON */}
+        {/* ============================================
+            PROJECT 03 — LESSON
+            ============================================ */}
+
         <Route path="/project03" element={<Module03 />} />
         <Route path="/project03/grammar" element={<Learn03 />} />
         <Route path="/project03/examples" element={<Examples03 />} />
@@ -188,14 +217,21 @@ export default function App() {
         />
 
         {/* PROJECT 03 — HOMEWORK */}
+
         <Route path="/project03/homework" element={<Homework03 />} />
         <Route path="/project03/homework/teams" element={<HomeworkTeams03 />} />
         <Route path="/project03/homework/email" element={<HomeworkEmail03 />} />
         <Route path="/project03/homework/calendar" element={<HomeworkCalendar03 />} />
         <Route path="/project03/homework/writing" element={<HomeworkWriting03 />} />
-        <Route path="/project03/homework/complete" element={<HomeworkComplete03 />} />
+        <Route
+          path="/project03/homework/complete"
+          element={<HomeworkComplete03 />}
+        />
 
-        {/* PROJECT 04 — LESSON */}
+        {/* ============================================
+            PROJECT 04 — LESSON
+            ============================================ */}
+
         <Route path="/project04" element={<Module04 />} />
         <Route path="/project04/grammar" element={<Learn04 />} />
         <Route path="/project04/examples" element={<Examples04 />} />
@@ -206,13 +242,29 @@ export default function App() {
         />
 
         {/* PROJECT 04 — HOMEWORK */}
-        <Route path="/project04/homework" element={<Homework04 />} />
-        <Route path="/project04/homework/packing" element={<HomeworkPacking04 />} />
-        <Route path="/project04/homework/arrival" element={<HomeworkArrival04 />} />
-        <Route path="/project04/homework/meeting" element={<HomeworkMeeting04 />} />
-        <Route path="/project04/homework/email" element={<HomeworkEmail04 />} />
 
-        {/* PROJECT 05 — LESSON */}
+        <Route path="/project04/homework" element={<Homework04 />} />
+        <Route
+          path="/project04/homework/packing"
+          element={<HomeworkPacking04 />}
+        />
+        <Route
+          path="/project04/homework/arrival"
+          element={<HomeworkArrival04 />}
+        />
+        <Route
+          path="/project04/homework/meeting"
+          element={<HomeworkMeeting04 />}
+        />
+        <Route
+          path="/project04/homework/email"
+          element={<HomeworkEmail04 />}
+        />
+
+        {/* ============================================
+            PROJECT 05 — LESSON
+            ============================================ */}
+
         <Route path="/project05" element={<Module05 />} />
         <Route path="/project05/grammar" element={<Learn05 />} />
         <Route path="/project05/examples" element={<Examples05 />} />
@@ -223,17 +275,33 @@ export default function App() {
         />
 
         {/* PROJECT 05 — HOMEWORK */}
+
         <Route path="/project05/homework" element={<Homework05 />} />
-        <Route path="/project05/homework/robots" element={<HomeworkRobots05 />} />
-        <Route path="/project05/homework/meeting" element={<HomeworkMeeting05 />} />
-        <Route path="/project05/homework/report" element={<HomeworkReport05 />} />
+        <Route
+          path="/project05/homework/robots"
+          element={<HomeworkRobots05 />}
+        />
+        <Route
+          path="/project05/homework/meeting"
+          element={<HomeworkMeeting05 />}
+        />
+        <Route
+          path="/project05/homework/report"
+          element={<HomeworkReport05 />}
+        />
         <Route
           path="/project05/homework/recommendation"
           element={<HomeworkRecommendation05 />}
         />
-        <Route path="/project05/homework/complete" element={<HomeworkComplete05 />} />
+        <Route
+          path="/project05/homework/complete"
+          element={<HomeworkComplete05 />}
+        />
 
-        {/* PROJECT 06 — LESSON */}
+        {/* ============================================
+            PROJECT 06 — LESSON
+            ============================================ */}
+
         <Route path="/project06" element={<Module06 />} />
         <Route path="/project06/grammar" element={<Learn06 />} />
         <Route path="/project06/examples" element={<Examples06 />} />
@@ -244,32 +312,101 @@ export default function App() {
         />
 
         {/* PROJECT 06 — HOMEWORK */}
+
         <Route path="/project06/homework" element={<Homework06 />} />
-        <Route path="/project06/homework/machines" element={<HomeworkMachines06 />} />
-        <Route path="/project06/homework/meeting" element={<HomeworkMeeting06 />} />
-        <Route path="/project06/homework/report" element={<HomeworkReport06 />} />
+        <Route
+          path="/project06/homework/machines"
+          element={<HomeworkMachines06 />}
+        />
+        <Route
+          path="/project06/homework/meeting"
+          element={<HomeworkMeeting06 />}
+        />
+        <Route
+          path="/project06/homework/report"
+          element={<HomeworkReport06 />}
+        />
         <Route
           path="/project06/homework/recommendation"
           element={<HomeworkRecommendation06 />}
         />
-        <Route path="/project06/homework/complete" element={<HomeworkComplete06 />} />
+        <Route
+          path="/project06/homework/complete"
+          element={<HomeworkComplete06 />}
+        />
 
-        {/* ====================================
-            PROJECT 07
-        ==================================== */}
+        {/* ============================================
+            PROJECT 07 — LESSON
+            ============================================ */}
+
         <Route path="/project07" element={<Module07 />} />
         <Route path="/project07/grammar" element={<Learn07 />} />
         <Route path="/project07/examples" element={<Examples07 />} />
         <Route path="/project07/practice" element={<Practice07 />} />
-        <Route path="/project07/complete" element={<LessonComplete07 />} />
+        <Route
+          path="/project07/complete"
+          element={<LessonComplete07 />}
+        />
 
         {/* PROJECT 07 — HOMEWORK */}
+
         <Route path="/project07/homework" element={<Homework07 />} />
-        <Route path="/project07/homework/drawings" element={<HomeworkDrawings07 />} />
-        <Route path="/project07/homework/comments" element={<HomeworkComments07 />} />
-        <Route path="/project07/homework/update" element={<HomeworkUpdate07 />} />
-        <Route path="/project07/homework/final" element={<HomeworkFinal07 />} />
-        <Route path="/project07/homework/complete" element={<HomeworkComplete07 />} />
+        <Route
+          path="/project07/homework/drawings"
+          element={<HomeworkDrawings07 />}
+        />
+        <Route
+          path="/project07/homework/comments"
+          element={<HomeworkComments07 />}
+        />
+        <Route
+          path="/project07/homework/update"
+          element={<HomeworkUpdate07 />}
+        />
+        <Route
+          path="/project07/homework/final"
+          element={<HomeworkFinal07 />}
+        />
+        <Route
+          path="/project07/homework/complete"
+          element={<HomeworkComplete07 />}
+        />
+
+        {/* ============================================
+            PROJECT 08 — LESSON
+            ============================================ */}
+
+        <Route path="/project08" element={<Module08 />} />
+        <Route path="/project08/grammar" element={<Learn08 />} />
+        <Route path="/project08/examples" element={<Examples08 />} />
+        <Route path="/project08/practice" element={<Practice08 />} />
+        <Route
+          path="/project08/complete"
+          element={<LessonComplete08 />}
+        />
+
+        {/* PROJECT 08 — HOMEWORK */}
+
+        <Route
+          path="/project08/homework"
+          element={<Homework08 />}
+        />
+        <Route
+          path="/project08/homework/progress"
+          element={<HomeworkProgress08 />}
+        />
+        <Route
+  path="/project08/homework/conversation"
+  element={<HomeworkConversation08 />}
+/>
+<Route
+  path="/project08/homework/update"
+  element={<HomeworkUpdate08 />}
+
+/><Route
+  path="/project08/homework/complete"
+  element={<HomeworkComplete08 />}
+/>
       </Routes>
     </>
   );

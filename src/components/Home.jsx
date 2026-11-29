@@ -7,6 +7,7 @@ import ProjectCard04 from "./ui/ProjectCard04";
 import ProjectCard05 from "./ui/ProjectCard05";
 import ProjectCard06 from "./ui/ProjectCard06";
 import ProjectCard07 from "./ui/ProjectCard07";
+import ProjectCard08 from "./ui/ProjectCard08";
 
 import "../styles/home.css";
 
@@ -37,6 +38,7 @@ export default function Home() {
             <ProjectCard05 />
             <ProjectCard06 />
             <ProjectCard07 />
+            <ProjectCard08 />
           </div>
         </section>
       </div>
