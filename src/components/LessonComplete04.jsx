@@ -1,4 +1,5 @@
 
+import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import {
@@ -9,10 +10,12 @@ import {
   MessageCircle,
   RotateCcw,
   Sparkles,
-  Trophy
+  Trophy,
 } from "lucide-react";
 
 import PrimaryButton from "./ui/PrimaryButton";
+import { markProjectPartComplete } from "../utils/projectProgress";
+
 import "../styles/learn/completion03.css";
 
 export default function LessonComplete04() {
@@ -32,6 +35,16 @@ export default function LessonComplete04() {
     : 0;
 
   const percentage = Math.round((score / total) * 100);
+
+  // ============================================
+  // PROJECT 04 — SAVE LESSON COMPLETION
+  // ============================================
+
+  useEffect(() => {
+    if (hasResult) {
+      markProjectPartComplete(4, "lesson");
+    }
+  }, [hasResult]);
 
   let message = "Keep going!";
   let subtitle =
@@ -58,7 +71,11 @@ export default function LessonComplete04() {
   return (
     <div className="app">
       <div className="card p03c-page">
+
+        {/* BACK BUTTON */}
+
         <button
+          type="button"
           className="backButton"
           onClick={() => navigate("/project04")}
         >
@@ -68,6 +85,8 @@ export default function LessonComplete04() {
         <p className="p03c-projectLabel">
           PROJECT 04 / LESSON COMPLETE
         </p>
+
+        {/* HERO */}
 
         <header className="p03c-hero">
           <span className="p03c-pill">
@@ -96,6 +115,7 @@ export default function LessonComplete04() {
         </div>
 
         <main className="p03c-content">
+
           {!hasResult ? (
             <div className="p03c-noResult">
               <Trophy size={42} />
@@ -150,7 +170,7 @@ export default function LessonComplete04() {
                     <div
                       className="p03c-ring"
                       style={{
-                        "--p03c-score": `${percentage}%`
+                        "--p03c-score": `${percentage}%`,
                       }}
                     >
                       <div className="p03c-ringCenter">
@@ -197,6 +217,7 @@ export default function LessonComplete04() {
                 </div>
 
                 <div className="p03c-journeyGrid">
+
                   <div className="p03c-journeyItem">
                     <div className="p03c-journeyIcon">
                       <BookOpen size={27} />
@@ -252,6 +273,7 @@ export default function LessonComplete04() {
                       Complete
                     </span>
                   </div>
+
                 </div>
               </section>
 
@@ -278,6 +300,7 @@ export default function LessonComplete04() {
 
                 <div className="p03c-actions">
                   <button
+                    type="button"
                     className="p03c-secondaryButton"
                     onClick={() =>
                       navigate("/project04/practice")
@@ -299,6 +322,7 @@ export default function LessonComplete04() {
               </section>
             </>
           )}
+
         </main>
       </div>
     </div>

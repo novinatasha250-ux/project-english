@@ -7,6 +7,8 @@ import PrimaryButton from "./ui/PrimaryButton";
 import CalendarQuestions02 from "./CalendarQuestions02";
 import HomeworkWriting02 from "./HomeworkWriting02";
 
+import { markProjectPartComplete } from "../utils/projectProgress";
+
 import "../styles/learn/homework.css";
 
 const SCRIPT_URL =
@@ -84,6 +86,10 @@ export default function HomeworkCalendar02() {
 
       // With no-cors, the browser cannot confirm
       // whether Google Sheets saved the submission.
+
+      // Save Project 02 homework progress.
+      markProjectPartComplete(2, "homework");
+
       setCompleted(true);
 
     } catch (error) {

@@ -1,3 +1,8 @@
+
+/* ============================================
+   PROJECT CARDS
+   ============================================ */
+
 .projectCard {
     background: #fff;
     border-radius: 24px;
@@ -31,22 +36,79 @@
     color: #666;
     font-size: 18px;
 }
-/* Project 03: Coming Soon */
+
+
+/* ============================================
+   PROJECT 03 — COMING SOON
+   ============================================ */
 
 .comingSoonCard {
-  background: #f8f7ff;
-  border: 2px dashed #d8d1ff;
-  box-shadow: none;
+    background: #f8f7ff;
+    border: 2px dashed #d8d1ff;
+    box-shadow: none;
 }
 
 .comingSoonButton {
-  background: #e5e1f4;
-  color: #827b99;
-  border: none;
-  border-radius: 14px;
-  padding: 14px 28px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: not-allowed;
-  opacity: 0.8;
+    background: #e5e1f4;
+    color: #827b99;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+
+/* ============================================
+   PROJECT 08 — PROGRESS TRACKER
+   ============================================ */
+
+.project08Progress {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    width: 100%;
+    margin: 8px 0 14px;
+}
+
+.project08ProgressTrack {
+    height: 7px;
+    width: 100%;
+
+    background: #eee9f6;
+    border-radius: 999px;
+
+    overflow: hidden;
+}
+
+.project08ProgressFill {
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #b8a4e8,
+        #8f7ad0
+    );
+
+    border-radius: inherit;
+
+    transition: width 0.4s ease;
+}
+
+.project08ProgressText {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    font-size: 12px;
+    font-weight: 600;
+    color: #82749f;
+}
+
+.project08ProgressText svg {
+    color: #58a780;
 }

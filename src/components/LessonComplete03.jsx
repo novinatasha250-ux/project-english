@@ -1,4 +1,5 @@
 
+import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import {
@@ -9,10 +10,12 @@ import {
   MessageCircle,
   RotateCcw,
   Sparkles,
-  Trophy
+  Trophy,
 } from "lucide-react";
 
 import PrimaryButton from "./ui/PrimaryButton";
+import { markProjectPartComplete } from "../utils/projectProgress";
+
 import "../styles/learn/completion03.css";
 
 export default function LessonComplete03() {
@@ -20,7 +23,6 @@ export default function LessonComplete03() {
   const location = useLocation();
 
   const total = 10;
-
   const rawScore = Number(location.state?.score);
 
   const hasResult =
@@ -33,6 +35,16 @@ export default function LessonComplete03() {
     : 0;
 
   const percentage = Math.round((score / total) * 100);
+
+  // ============================================
+  // PROJECT 03 — SAVE LESSON COMPLETION
+  // ============================================
+
+  useEffect(() => {
+    if (hasResult) {
+      markProjectPartComplete(3, "lesson");
+    }
+  }, [hasResult]);
 
   let message = "Keep going!";
   let subtitle =
@@ -63,6 +75,7 @@ export default function LessonComplete03() {
         {/* BACK */}
 
         <button
+          type="button"
           className="backButton"
           onClick={() => navigate("/project03")}
         >
@@ -76,7 +89,6 @@ export default function LessonComplete03() {
         {/* HERO */}
 
         <header className="p03c-hero">
-
           <span className="p03c-pill">
             <Sparkles size={16} />
             YOUR LEARNING JOURNEY
@@ -91,7 +103,6 @@ export default function LessonComplete03() {
             <span>Workplace English</span>
             <span>Project 03</span>
           </div>
-
         </header>
 
         {/* LESSON PROGRESS */}
@@ -108,11 +119,9 @@ export default function LessonComplete03() {
         <main className="p03c-content">
 
           {!hasResult ? (
-
             /* NO QUIZ RESULT */
 
             <div className="p03c-noResult">
-
               <Trophy size={42} />
 
               <h2>Ready for your challenge?</h2>
@@ -129,18 +138,13 @@ export default function LessonComplete03() {
               >
                 Start Practice <ArrowRight size={18} />
               </PrimaryButton>
-
             </div>
-
           ) : (
-
             <>
               {/* RESULTS */}
 
               <section className="p03c-resultCard">
-
                 <div className="p03c-resultTop">
-
                   <span className="p03c-eyebrow">
                     YOUR RESULTS
                   </span>
@@ -149,15 +153,12 @@ export default function LessonComplete03() {
                     <CheckCircle2 size={16} />
                     COMPLETED
                   </span>
-
                 </div>
 
                 {/* NATALIA + SCORE RING */}
 
                 <div className="p03c-celebration">
-
                   <div className="p03c-character">
-
                     <img
                       src="/confetti.png"
                       alt=""
@@ -169,20 +170,16 @@ export default function LessonComplete03() {
                       alt="Natalia celebrating your progress"
                       className="p03c-natalia"
                     />
-
                   </div>
 
                   <div className="p03c-scoreRing">
-
                     <div
                       className="p03c-ring"
                       style={{
-                        "--p03c-score": `${percentage}%`
+                        "--p03c-score": `${percentage}%`,
                       }}
                     >
-
                       <div className="p03c-ringCenter">
-
                         <span className="p03c-scoreNumber">
                           {score}
                           <small> / {total}</small>
@@ -191,19 +188,14 @@ export default function LessonComplete03() {
                         <span className="p03c-scoreLabel">
                           CORRECT ANSWERS
                         </span>
-
                       </div>
-
                     </div>
-
                   </div>
-
                 </div>
 
                 {/* RESULT MESSAGE */}
 
                 <div className="p03c-resultMessage">
-
                   <Trophy size={29} />
 
                   <h2>{message}</h2>
@@ -213,17 +205,13 @@ export default function LessonComplete03() {
                   <div className="p03c-percentage">
                     {percentage}% correct
                   </div>
-
                 </div>
-
               </section>
 
               {/* LEARNING JOURNEY */}
 
               <section className="p03c-journey">
-
                 <div className="p03c-sectionHeading">
-
                   <span className="p03c-eyebrow">
                     YOUR LEARNING JOURNEY
                   </span>
@@ -234,7 +222,6 @@ export default function LessonComplete03() {
                     You've completed all three steps
                     of today's lesson.
                   </p>
-
                 </div>
 
                 <div className="p03c-journeyGrid">
@@ -242,7 +229,6 @@ export default function LessonComplete03() {
                   {/* GRAMMAR */}
 
                   <div className="p03c-journeyItem">
-
                     <div className="p03c-journeyIcon">
                       <BookOpen size={27} />
                     </div>
@@ -258,13 +244,11 @@ export default function LessonComplete03() {
                       <Check size={16} />
                       Complete
                     </span>
-
                   </div>
 
                   {/* EXAMPLES */}
 
                   <div className="p03c-journeyItem">
-
                     <div className="p03c-journeyIcon">
                       <MessageCircle size={27} />
                     </div>
@@ -280,13 +264,11 @@ export default function LessonComplete03() {
                       <Check size={16} />
                       Complete
                     </span>
-
                   </div>
 
                   {/* PRACTICE */}
 
                   <div className="p03c-journeyItem">
-
                     <div className="p03c-journeyIcon">
                       <Trophy size={27} />
                     </div>
@@ -302,19 +284,15 @@ export default function LessonComplete03() {
                       <Check size={16} />
                       Complete
                     </span>
-
                   </div>
 
                 </div>
-
               </section>
 
-              {/* WHAT'S NEXT — REFINED LAYOUT */}
+              {/* WHAT'S NEXT */}
 
               <section className="p03c-next">
-
                 <div className="p03c-nextHeading">
-
                   <div className="p03c-nextIcon">
                     <Sparkles size={25} />
                   </div>
@@ -326,7 +304,6 @@ export default function LessonComplete03() {
                   <h2>
                     Keep your English growing!
                   </h2>
-
                 </div>
 
                 <p className="p03c-nextDescription">
@@ -336,8 +313,8 @@ export default function LessonComplete03() {
                 </p>
 
                 <div className="p03c-actions">
-
                   <button
+                    type="button"
                     className="p03c-secondaryButton"
                     onClick={() =>
                       navigate("/project03/practice")
@@ -355,17 +332,12 @@ export default function LessonComplete03() {
                     Back to Project
                     <ArrowRight size={18} />
                   </PrimaryButton>
-
                 </div>
-
               </section>
-
             </>
-
           )}
 
         </main>
-
       </div>
     </div>
   );

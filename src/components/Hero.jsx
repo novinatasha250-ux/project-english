@@ -1,5 +1,12 @@
 
 export default function Hero() {
+  // December = 11 (JavaScript months start at 0)
+  const isDecember = new Date().getMonth() === 11;
+
+  const nataliaImage = isDecember
+    ? "/new-year-natalia.png"
+    : "/natalia-wave.gif";
+
   return (
     <div className="homeHeroArea">
       <header className="homeBrand">
@@ -13,8 +20,12 @@ export default function Hero() {
       <section className="hero">
         <div className="homeHeroImage">
           <img
-            src="/natalia-wave.gif"
-            alt="Natalia welcoming students"
+            src={nataliaImage}
+            alt={
+              isDecember
+                ? "New Year Natalia welcoming students"
+                : "Natalia welcoming students"
+            }
             className="heroCharacter"
           />
         </div>

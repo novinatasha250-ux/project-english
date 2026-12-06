@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { PartyPopper, CheckCircle2 } from "lucide-react";
@@ -6,10 +7,14 @@ import PrimaryButton from "./ui/PrimaryButton";
 import CalendarQuestions from "./CalendarQuestions";
 import HomeworkWriting from "./HomeworkWriting";
 
+import { markProjectPartComplete } from "../utils/projectProgress";
+
 import "../styles/learn/homework.css";
 
-export default function HomeworkCalendar() {
+const SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbwEHJ_Ned3ZRvj8LdPILREkmszw8kWyOcQjTknfdYmcgsSIqXamOvnscstFv_q_POaG/exec";
 
+export default function HomeworkCalendar() {
   const navigate = useNavigate();
 
   const [studentName, setStudentName] = useState("");
@@ -23,6 +28,7 @@ export default function HomeworkCalendar() {
   const [results, setResults] = useState(null);
   const [attempts, setAttempts] = useState(0);
 
+  const [submitting, setSubmitting] = useState(false);
   const [completed, setCompleted] = useState(false);
 
   useEffect(() => {
@@ -32,153 +38,145 @@ export default function HomeworkCalendar() {
   }, [completed]);
 
   const submitHomework = async () => {
+    if (submitting || completed) return;
+
+    if (!studentName.trim()) {
+      alert("Please enter your name.");
+      return;
+    }
+
+    if (
+      !answer1.trim() ||
+      !answer2.trim() ||
+      !answer3.trim()
+    ) {
+      alert("Please answer all calendar questions.");
+      return;
+    }
+
+    if (!writing.trim()) {
+      alert("Please complete the final writing task.");
+      return;
+    }
 
     const data = {
-      student: studentName,
+      student: studentName.trim(),
       project: "Project 01",
       q1: answer1,
       q2: answer2,
       q3: answer3,
-      writing,
-      email: writing,
+      writing: writing.trim(),
+      email: writing.trim(),
     };
 
-    try {
+    setSubmitting(true);
 
-      await fetch(
-        "https://script.google.com/macros/s/AKfycbwEHJ_Ned3ZRvj8LdPILREkmszw8kWyOcQjTknfdYmcgsSIqXamOvnscstFv_q_POaG/exec",
-        {
-          method: "POST",
-          body: JSON.stringify(data),
-        }
-      );
+    try {
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8",
+        },
+        body: JSON.stringify(data),
+      });
+
+      // The request was sent without a reported
+      // network error. With no-cors, Google Sheets
+      // cannot confirm receipt to the browser.
+
+      markProjectPartComplete(1, "homework");
 
       setCompleted(true);
-
     } catch (error) {
-
-      alert("❌ Something went wrong.");
-      console.log(error);
-
+      console.error("Submission error:", error);
+      alert(
+        "Something went wrong. Please try submitting again."
+      );
+    } finally {
+      setSubmitting(false);
     }
-
   };
 
- if (completed) {
+  if (completed) {
+    return (
+      <div className="app">
+        <div className="card completionCard">
 
-  return (
-
-    <div className="app">
-
-      <div className="card completionCard">
-
-        <img
-  src="/natalia-celebrating.png"
-  alt="Natalia celebrating"
-  className="completionNatalia"
-/>
-
-        <div className="sectionTitle">
-
-          <PartyPopper
-            size={36}
-            strokeWidth={2.2}
-            className="sectionIcon"
+          <img
+            src="/natalia-celebrating.png"
+            alt="Natalia celebrating"
+            className="completionNatalia"
           />
 
-          <h1>Project Complete!</h1>
+          <div className="sectionTitle">
+            <PartyPopper
+              size={36}
+              strokeWidth={2.2}
+              className="sectionIcon"
+            />
+            <h1>Project Complete!</h1>
+          </div>
+
+          <p className="completionSubtitle">
+            Congratulations! You have completed{" "}
+            <strong>Project 01.</strong>
+          </p>
+
+          <div className="completionChecklist">
+            {[
+              "Teams Messages",
+              "Email Practice",
+              "Project Calendar",
+              "Final Writing Task",
+            ].map((item) => (
+              <div
+                className="completionItem"
+                key={item}
+              >
+                <CheckCircle2
+                  size={22}
+                  className="completionCheck"
+                />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+
+          <p className="completionMessage">
+            You can now confidently use
+            <strong> IN</strong>,
+            <strong> ON</strong> and
+            <strong> AT</strong>
+            {" "}in everyday workplace situations.
+          </p>
+
+          <p className="completionSignature">
+            See you in Project 02!
+            <br />
+            <span>— Natalia</span>
+          </p>
+
+          <PrimaryButton
+            onClick={() => navigate("/")}
+          >
+            Return Home →
+          </PrimaryButton>
 
         </div>
-
-        <p className="completionSubtitle">
-          Congratulations! You have completed <strong>Project 01.</strong>
-        </p>
-
-        <div className="completionChecklist">
-
-          <div className="completionItem">
-
-            <CheckCircle2
-              size={22}
-              className="completionCheck"
-            />
-
-            <span>Teams Messages</span>
-
-          </div>
-
-          <div className="completionItem">
-
-            <CheckCircle2
-              size={22}
-              className="completionCheck"
-            />
-
-            <span>Email Practice</span>
-
-          </div>
-
-          <div className="completionItem">
-
-            <CheckCircle2
-              size={22}
-              className="completionCheck"
-            />
-
-            <span>Project Calendar</span>
-
-          </div>
-
-          <div className="completionItem">
-
-            <CheckCircle2
-              size={22}
-              className="completionCheck"
-            />
-
-            <span>Final Writing Task</span>
-
-          </div>
-
-        </div>
-
-        <p className="completionMessage">
-          You can now confidently use
-          <strong> IN</strong>,
-          <strong> ON</strong> and
-          <strong> AT</strong>
-          {" "}in everyday workplace situations.
-        </p>
-
-        <p className="completionSignature">
-          See you in Project 02!
-          <br />
-          <span>— Natalia</span>
-        </p>
-
-        <PrimaryButton
-          onClick={() => navigate("/")}
-        >
-          Return Home →
-        </PrimaryButton>
-
       </div>
-
-    </div>
-
-  );
-
-}
+    );
+  }
 
   return (
-
     <div className="app">
-
       <div className="card">
 
         <button
           className="backButton"
-          onClick={() => navigate("/project01/homework/email")}
+          onClick={() =>
+            navigate("/project01/homework/email")
+          }
         >
           ← Back
         </button>
@@ -215,10 +213,16 @@ export default function HomeworkCalendar() {
             <div className="calendarHeading">Wed</div>
             <div className="calendarHeading">Thu</div>
             <div className="calendarHeading">Fri</div>
-                        {/* Week 1 */}
 
-            <div className="calendarCell"><div className="calendarDate">1</div></div>
-            <div className="calendarCell"><div className="calendarDate">2</div></div>
+            {/* Week 1 */}
+
+            <div className="calendarCell">
+              <div className="calendarDate">1</div>
+            </div>
+
+            <div className="calendarCell">
+              <div className="calendarDate">2</div>
+            </div>
 
             <div className="calendarCell">
               <div className="calendarDate">3</div>
@@ -228,8 +232,13 @@ export default function HomeworkCalendar() {
               </div>
             </div>
 
-            <div className="calendarCell"><div className="calendarDate">4</div></div>
-            <div className="calendarCell"><div className="calendarDate">5</div></div>
+            <div className="calendarCell">
+              <div className="calendarDate">4</div>
+            </div>
+
+            <div className="calendarCell">
+              <div className="calendarDate">5</div>
+            </div>
 
             {/* Week 2 */}
 
@@ -241,7 +250,9 @@ export default function HomeworkCalendar() {
               </div>
             </div>
 
-            <div className="calendarCell"><div className="calendarDate">9</div></div>
+            <div className="calendarCell">
+              <div className="calendarDate">9</div>
+            </div>
 
             <div className="calendarCell">
               <div className="calendarDate">10</div>
@@ -251,7 +262,9 @@ export default function HomeworkCalendar() {
               </div>
             </div>
 
-            <div className="calendarCell"><div className="calendarDate">11</div></div>
+            <div className="calendarCell">
+              <div className="calendarDate">11</div>
+            </div>
 
             <div className="calendarCell">
               <div className="calendarDate">12</div>
@@ -287,8 +300,13 @@ export default function HomeworkCalendar() {
               </div>
             </div>
 
-            <div className="calendarCell"><div className="calendarDate">18</div></div>
-            <div className="calendarCell"><div className="calendarDate">19</div></div>
+            <div className="calendarCell">
+              <div className="calendarDate">18</div>
+            </div>
+
+            <div className="calendarCell">
+              <div className="calendarDate">19</div>
+            </div>
 
             {/* Week 4 */}
 
@@ -300,7 +318,9 @@ export default function HomeworkCalendar() {
               </div>
             </div>
 
-            <div className="calendarCell"><div className="calendarDate">23</div></div>
+            <div className="calendarCell">
+              <div className="calendarDate">23</div>
+            </div>
 
             <div className="calendarCell">
               <div className="calendarDate">24</div>
@@ -310,7 +330,9 @@ export default function HomeworkCalendar() {
               </div>
             </div>
 
-            <div className="calendarCell"><div className="calendarDate">25</div></div>
+            <div className="calendarCell">
+              <div className="calendarDate">25</div>
+            </div>
 
             <div className="calendarCell">
               <div className="calendarDate">26</div>
@@ -319,7 +341,8 @@ export default function HomeworkCalendar() {
                 Safety Training
               </div>
             </div>
-                        {/* Week 5 */}
+
+            {/* Week 5 */}
 
             <div className="calendarCell">
               <div className="calendarDate">29</div>
@@ -342,7 +365,6 @@ export default function HomeworkCalendar() {
             <div className="calendarCell"></div>
 
           </div>
-
         </div>
 
         <CalendarQuestions
@@ -365,10 +387,20 @@ export default function HomeworkCalendar() {
           setStudentName={setStudentName}
           onSubmit={submitHomework}
         />
-              </div>
 
+        {submitting && (
+          <p
+            style={{
+              textAlign: "center",
+              color: "#777",
+              marginTop: "12px",
+            }}
+          >
+            Submitting your homework...
+          </p>
+        )}
+
+      </div>
     </div>
-
   );
-
 }

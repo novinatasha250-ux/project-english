@@ -1,5 +1,7 @@
 
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+
 import {
   ArrowRight,
   CheckCircle2,
@@ -12,6 +14,8 @@ import {
 } from "lucide-react";
 
 import PrimaryButton from "./ui/PrimaryButton";
+import { markProjectPartComplete } from "../utils/projectProgress";
+
 import "../styles/learn/homework-complete03.css";
 
 const activities = [
@@ -46,15 +50,31 @@ export default function HomeworkComplete03() {
   const submitted =
     sessionStorage.getItem("project03Submitted") === "true";
 
+  // ============================================
+  // PROJECT 03 — SAVE HOMEWORK COMPLETION
+  // ============================================
+
+  useEffect(() => {
+    if (submitted) {
+      markProjectPartComplete(3, "homework");
+    }
+  }, [submitted]);
+
+  // ============================================
+  // PREVENT ACCESS BEFORE SUBMISSION
+  // ============================================
+
   if (!submitted) {
     return (
       <main className="hw03CompletePage">
         <div className="hw03CompleteGate">
           <h1>Almost there!</h1>
+
           <p>
             Complete and submit your final writing task
             to finish Project 03.
           </p>
+
           <PrimaryButton
             onClick={() =>
               navigate("/project03/homework/writing")
@@ -123,7 +143,9 @@ export default function HomeworkComplete03() {
 
           <div className="hw03CompleteSectionHeading">
             <span>YOUR LEARNING JOURNEY</span>
+
             <h2>Four activities completed!</h2>
+
             <p>
               Here's what you've worked on in Project 03.
             </p>
@@ -148,6 +170,7 @@ export default function HomeworkComplete03() {
                     </span>
 
                     <h3>{activity.title}</h3>
+
                     <p>{activity.description}</p>
                   </div>
 
@@ -199,7 +222,9 @@ export default function HomeworkComplete03() {
             A message from Natalia
           </p>
 
-          <h2>Every project is progress. <span>Keep going!</span></h2>
+          <h2>
+            Every project is progress. <span>Keep going!</span>
+          </h2>
 
           <p>
             You've taken another step towards using

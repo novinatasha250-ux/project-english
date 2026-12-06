@@ -1,14 +1,32 @@
+
+import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import PrimaryButton from "./ui/PrimaryButton";
+import { markProjectPartComplete } from "../utils/projectProgress";
+
 import "../styles/learn/completion.css";
 
 export default function LessonComplete01() {
-
   const navigate = useNavigate();
   const location = useLocation();
 
-  const score = location.state?.score ?? 0;
+  const rawScore = Number(location.state?.score);
+
+  const hasResult =
+    location.state?.score !== undefined &&
+    location.state?.score !== null &&
+    Number.isFinite(rawScore);
+
+  const score = hasResult
+    ? Math.max(0, Math.min(5, Math.floor(rawScore)))
+    : 0;
+
+  useEffect(() => {
+    if (hasResult) {
+      markProjectPartComplete(1, "lesson");
+    }
+  }, [hasResult]);
 
   let message = "Keep practising!";
 
@@ -22,7 +40,6 @@ export default function LessonComplete01() {
 
   return (
     <div className="app">
-
       <div className="card">
 
         <p className="projectLabel">
@@ -46,12 +63,10 @@ export default function LessonComplete01() {
         <div className="lessonCompleteCard">
 
           <img
-          
-  src="/natalia-homework.png"
-  alt="Natalia"
-  className="completionNatalia"
-/>
-          
+            src="/natalia-homework.png"
+            alt="Natalia"
+            className="completionNatalia"
+          />
 
           <div className="lessonScore">
 
@@ -71,27 +86,31 @@ export default function LessonComplete01() {
           </h2>
 
           <p className="completeText">
-            You successfully completed today's lesson.
+            {hasResult
+              ? "You successfully completed today's lesson."
+              : "Complete the practice activity to record your lesson progress."}
           </p>
 
-          <div className="completeChecklist">
+          {hasResult && (
+            <div className="completeChecklist">
 
-  <div className="checkItem">
-    <span className="checkIcon">✓</span>
-    <span>Grammar</span>
-  </div>
+              <div className="checkItem">
+                <span className="checkIcon">✓</span>
+                <span>Grammar</span>
+              </div>
 
-  <div className="checkItem">
-    <span className="checkIcon">✓</span>
-    <span>Examples</span>
-  </div>
+              <div className="checkItem">
+                <span className="checkIcon">✓</span>
+                <span>Examples</span>
+              </div>
 
-  <div className="checkItem">
-    <span className="checkIcon">✓</span>
-    <span>Practice</span>
-  </div>
+              <div className="checkItem">
+                <span className="checkIcon">✓</span>
+                <span>Practice</span>
+              </div>
 
-</div>
+            </div>
+          )}
 
           <div className="homeworkMessage">
 
@@ -114,7 +133,6 @@ export default function LessonComplete01() {
         </div>
 
       </div>
-
     </div>
   );
 }

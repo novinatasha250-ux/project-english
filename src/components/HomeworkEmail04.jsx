@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 import {
   ArrowRight,
   CheckCircle2,
@@ -9,10 +10,12 @@ import {
   Mail,
   RotateCcw,
   Send,
-  Sparkles
+  Sparkles,
 } from "lucide-react";
 
 import PrimaryButton from "./ui/PrimaryButton";
+import { markProjectPartComplete } from "../utils/projectProgress";
+
 import "../styles/learn/homeworkPacking04.css";
 import "../styles/learn/homeworkEmail04.css";
 
@@ -25,36 +28,36 @@ const preparation = [
     options: ["many", "information", "project"],
     answer: "many",
     correction: "We have a lot of information about the project.",
-    explanation: "Information is uncountable."
+    explanation: "Information is uncountable.",
   },
   {
     text: "Nikita has a little questions about the equipment.",
     options: ["a little", "questions", "equipment"],
     answer: "a little",
     correction: "Nikita has a few questions about the equipment.",
-    explanation: "Questions are countable, so we use a few."
+    explanation: "Questions are countable, so we use a few.",
   },
   {
     text: "Alexander needs some advices about his presentation.",
     options: ["needs", "advices", "presentation"],
     answer: "advices",
     correction: "Alexander needs some advice about his presentation.",
-    explanation: "Advice is uncountable."
+    explanation: "Advice is uncountable.",
   },
   {
     text: "We don't have many time before the meeting.",
     options: ["don't", "many", "time"],
     answer: "many",
     correction: "We don't have much time before the meeting.",
-    explanation: "Time is uncountable, so we use much."
-  }
+    explanation: "Time is uncountable, so we use much.",
+  },
 ];
 
 const checklistItems = [
   { id: "meeting", label: "I mentioned the client meeting." },
   { id: "team", label: "I mentioned the team or their work." },
   { id: "grammar", label: "I used quantity expressions." },
-  { id: "review", label: "I checked my grammar and spelling." }
+  { id: "review", label: "I checked my grammar and spelling." },
 ];
 
 function readResult(key) {
@@ -79,9 +82,11 @@ export default function HomeworkEmail04() {
   const [selected, setSelected] = useState({});
   const [checked, setChecked] = useState({});
   const [subject, setSubject] = useState("Update from Shanghai");
+
   const [emailBody, setEmailBody] = useState(
     () => sessionStorage.getItem("project04EmailDraft") || ""
   );
+
   const [checklist, setChecklist] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -91,11 +96,11 @@ export default function HomeworkEmail04() {
   const meeting = readResult("project04MeetingResult");
 
   const checkedCount = Object.keys(checked).length;
+
   const preparationScore = preparation.reduce(
     (total, item, index) =>
-      total + (
-        checked[index] && selected[index] === item.answer ? 1 : 0
-      ),
+      total +
+      (checked[index] && selected[index] === item.answer ? 1 : 0),
     0
   );
 
@@ -115,7 +120,7 @@ export default function HomeworkEmail04() {
   const activityResults = [
     { title: "Packing for Shanghai", result: packing },
     { title: "Arriving in Shanghai", result: arrival },
-    { title: "Meeting the Client", result: meeting }
+    { title: "Meeting the Client", result: meeting },
   ];
 
   function scoreText(result) {
@@ -123,6 +128,10 @@ export default function HomeworkEmail04() {
       ? `${result.score} / ${result.total}`
       : "Not recorded";
   }
+
+  // ============================================
+  // PROJECT 04 — SUBMIT AND SAVE PROGRESS
+  // ============================================
 
   async function submitHomework() {
     if (!canSubmit) return;
@@ -141,7 +150,7 @@ export default function HomeworkEmail04() {
         `Meeting: ${scoreText(meeting)}; ` +
         `Email preparation: ${preparationScore}/4`,
       writing: `Subject: ${subject.trim()}\n\n${writing}`,
-      email: writing
+      email: writing,
     };
 
     try {
@@ -149,9 +158,9 @@ export default function HomeworkEmail04() {
         method: "POST",
         mode: "no-cors",
         headers: {
-          "Content-Type": "text/plain;charset=utf-8"
+          "Content-Type": "text/plain;charset=utf-8",
         },
-        body: JSON.stringify(data)
+        body: JSON.stringify(data),
       });
 
       sessionStorage.setItem(
@@ -164,17 +173,20 @@ export default function HomeworkEmail04() {
           subject: subject.trim(),
           email: writing,
           wordCount,
-          completedAt: new Date().toISOString()
+          completedAt: new Date().toISOString(),
         })
       );
 
       sessionStorage.setItem("project04Submitted", "true");
 
+      // Record homework completion for homepage tracker
+      markProjectPartComplete(4, "homework");
+
       setStage("complete");
       window.scrollTo({ top: 0, behavior: "smooth" });
-
     } catch (err) {
       console.error("Submission error:", err);
+
       setError(
         "We couldn't send your homework. Check your internet connection and try again."
       );
@@ -203,7 +215,10 @@ export default function HomeworkEmail04() {
     <div className="app">
       <div className="card p04pack-page p04email-page">
 
+        {/* BACK BUTTON */}
+
         <button
+          type="button"
           className="backButton"
           onClick={() => {
             if (stage === "write") {
@@ -219,6 +234,8 @@ export default function HomeworkEmail04() {
         <p className="p04pack-label">
           PROJECT 04 / HOMEWORK / ACTIVITY 04
         </p>
+
+        {/* HERO */}
 
         <header className="p04pack-hero">
           <div className="p04pack-heroText">
@@ -257,12 +274,16 @@ export default function HomeworkEmail04() {
           </div>
         )}
 
+        {/* STEP 1 — GRAMMAR PREPARATION */}
+
         {stage === "prepare" && (
           <main className="p04pack-content">
             <div className="p04email-intro">
               <ClipboardCheck size={25} />
+
               <div>
                 <h2>Step 1: Check the grammar</h2>
+
                 <p>
                   Find the incorrect expression in each sentence.
                   Then check your answer.
@@ -276,13 +297,16 @@ export default function HomeworkEmail04() {
             </div>
 
             <div className="p04pack-progressTrack">
-              <div style={{ width: `${checkedCount * 25}%` }} />
+              <div
+                style={{ width: `${checkedCount * 25}%` }}
+              />
             </div>
 
             <div className="p04email-preparationList">
               {preparation.map((item, index) => {
                 const isChecked = Boolean(checked[index]);
-                const correct = selected[index] === item.answer;
+                const correct =
+                  selected[index] === item.answer;
 
                 return (
                   <section
@@ -315,7 +339,7 @@ export default function HomeworkEmail04() {
                           onClick={() =>
                             setSelected((previous) => ({
                               ...previous,
-                              [index]: option
+                              [index]: option,
                             }))
                           }
                         >
@@ -332,7 +356,7 @@ export default function HomeworkEmail04() {
                         onClick={() =>
                           setChecked((previous) => ({
                             ...previous,
-                            [index]: true
+                            [index]: true,
                           }))
                         }
                       >
@@ -358,12 +382,16 @@ export default function HomeworkEmail04() {
 
                         <div>
                           <strong>
-                            {correct ? "Exactly!" : "Let's review!"}
+                            {correct
+                              ? "Exactly!"
+                              : "Let's review!"}
                           </strong>
+
                           <p>
                             <b>Correct sentence:</b>{" "}
                             {item.correction}
                           </p>
+
                           <p>{item.explanation}</p>
                         </div>
                       </div>
@@ -390,7 +418,10 @@ export default function HomeworkEmail04() {
                 disabled={checkedCount !== 4}
                 onClick={() => {
                   setStage("write");
-                  window.scrollTo({ top: 0, behavior: "smooth" });
+                  window.scrollTo({
+                    top: 0,
+                    behavior: "smooth",
+                  });
                 }}
               >
                 Write Your Email
@@ -400,13 +431,16 @@ export default function HomeworkEmail04() {
           </main>
         )}
 
+        {/* STEP 2 — WRITE EMAIL */}
+
         {stage === "write" && (
           <main className="p04pack-content">
-
             <div className="p04email-intro">
               <FileText size={25} />
+
               <div>
                 <h2>Step 2: Write your email</h2>
+
                 <p>
                   Write a short email to your manager.
                   Aim for about 50 words, but there is no strict limit.
@@ -424,7 +458,9 @@ export default function HomeworkEmail04() {
                 to discuss an engineering project.
               </p>
 
-              <p>Write an email to your manager. Include:</p>
+              <p>
+                Write an email to your manager. Include:
+              </p>
 
               <ul>
                 <li>Information about the client meeting</li>
@@ -433,12 +469,16 @@ export default function HomeworkEmail04() {
               </ul>
 
               <p>
-                Try to use <strong>some, any, much, many,
-                a few,</strong> or <strong>a little</strong>.
+                Try to use{" "}
+                <strong>
+                  some, any, much, many, a few,
+                </strong>{" "}
+                or <strong>a little</strong>.
               </p>
 
               <p>
-                <strong>Suggested length:</strong> About 50 words.
+                <strong>Suggested length:</strong>{" "}
+                About 50 words.
               </p>
             </div>
 
@@ -472,11 +512,14 @@ export default function HomeworkEmail04() {
                   value={emailBody}
                   onChange={(event) => {
                     const value = event.target.value;
+
                     setEmailBody(value);
+
                     sessionStorage.setItem(
                       "project04EmailDraft",
                       value
                     );
+
                     setError("");
                   }}
                   rows={10}
@@ -496,6 +539,8 @@ export default function HomeworkEmail04() {
                 <span>Suggested: about 50 words</span>
               </div>
             </div>
+
+            {/* CHECKLIST */}
 
             <div className="p04email-checklist">
               <div className="p04email-checklistHeading">
@@ -518,10 +563,11 @@ export default function HomeworkEmail04() {
                     onChange={(event) =>
                       setChecklist((previous) => ({
                         ...previous,
-                        [item.id]: event.target.checked
+                        [item.id]: event.target.checked,
                       }))
                     }
                   />
+
                   <span>{item.label}</span>
                 </label>
               ))}
@@ -547,9 +593,7 @@ export default function HomeworkEmail04() {
               <h2>Ready to submit?</h2>
 
               <p>
-                <p>
-  Your homework will be sent to Natalia.
-</p>
+                Your homework will be sent to Natalia.
               </p>
 
               <PrimaryButton
@@ -566,6 +610,8 @@ export default function HomeworkEmail04() {
           </main>
         )}
 
+        {/* STEP 3 — COMPLETION */}
+
         {stage === "complete" && (
           <main className="p04pack-result">
             <div className="p04pack-resultIcon">
@@ -581,7 +627,8 @@ export default function HomeworkEmail04() {
             />
 
             <p>
-              Well done{studentName ? `, ${studentName}` : ""}!
+              Well done
+              {studentName ? `, ${studentName}` : ""}!
               You've finished Project 04.
             </p>
 
@@ -594,18 +641,24 @@ export default function HomeworkEmail04() {
                   key={item.title}
                 >
                   <span>{item.title}</span>
-                  <strong>{scoreText(item.result)}</strong>
+                  <strong>
+                    {scoreText(item.result)}
+                  </strong>
                 </div>
               ))}
 
               <div className="p04email-summaryRow">
                 <span>Email preparation</span>
-                <strong>{preparationScore} / 4</strong>
+                <strong>
+                  {preparationScore} / 4
+                </strong>
               </div>
 
               <div className="p04email-summaryRow">
                 <span>Business email</span>
-                <strong>{wordCount} words</strong>
+                <strong>
+                  {wordCount} words
+                </strong>
               </div>
             </div>
 
@@ -634,6 +687,7 @@ export default function HomeworkEmail04() {
             </div>
           </main>
         )}
+
       </div>
     </div>
   );

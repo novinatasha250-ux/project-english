@@ -1,4 +1,5 @@
 
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -13,6 +14,8 @@ import {
 } from "lucide-react";
 
 import PrimaryButton from "./ui/PrimaryButton";
+import { markProjectPartComplete } from "../utils/projectProgress";
+
 import "../styles/learn/homework-complete03.css";
 
 // ============================================
@@ -57,6 +60,17 @@ export default function HomeworkComplete07() {
 
   const submitted =
     sessionStorage.getItem("project07Submitted") === "true";
+
+  // ============================================
+  // SAVE HOMEWORK COMPLETION
+  // Only after the final writing submission.
+  // ============================================
+
+  useEffect(() => {
+    if (submitted) {
+      markProjectPartComplete(7, "homework");
+    }
+  }, [submitted]);
 
   // ============================================
   // PREVENT ACCESS BEFORE SUBMISSION

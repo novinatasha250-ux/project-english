@@ -1,4 +1,5 @@
 
+import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import {
@@ -13,6 +14,8 @@ import {
 } from "lucide-react";
 
 import PrimaryButton from "./ui/PrimaryButton";
+import { markProjectPartComplete } from "../utils/projectProgress";
+
 import "../styles/learn/completion03.css";
 
 export default function LessonComplete06() {
@@ -32,6 +35,16 @@ export default function LessonComplete06() {
     : 0;
 
   const percentage = Math.round((score / total) * 100);
+
+  // ============================================
+  // PROJECT 06 — SAVE LESSON COMPLETION
+  // ============================================
+
+  useEffect(() => {
+    if (hasResult) {
+      markProjectPartComplete(6, "lesson");
+    }
+  }, [hasResult]);
 
   let message = "Keep going!";
   let subtitle =
